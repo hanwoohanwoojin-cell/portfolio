@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+@theme {
+  --color-kl-navy-deep: #001230;
+  --color-kl-navy: #001C48;
+  --color-kl-navy-soft: #0A295C;
+  --color-kl-blue: #0067AC;
+  --color-kl-blue-light: #4DA8FF;
+  --color-kl-red: #EE3224;
+  --color-kl-red-deep: #9D0A0F;
+  --color-kl-surface: #F4F6F9;
+  --color-kl-border: #E2E7EE;
+  --color-kl-ink: #0F172A;
+  --color-kl-muted: #5A6577;
+
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Barlow Condensed", "Pretendard Variable", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 6.25rem;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-kl-ink);
+    background-color: #ffffff;
+    overflow-x: hidden;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--color-kl-blue-light);
+    outline-offset: 2px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: 0.02em;
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Dynamic Pitch diagonal geometric accents */
+.pitch-bg-grid {
+  background-image:
+    linear-gradient(115deg, rgba(0, 103, 172, 0.14) 0%, rgba(0, 103, 172, 0) 45%),
+    linear-gradient(295deg, rgba(238, 50, 36, 0.16) 0%, rgba(238, 50, 36, 0) 40%),
+    repeating-linear-gradient(
+      -65deg,
+      rgba(255, 255, 255, 0.025) 0px,
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 1px,
+      transparent 44px
+    );
+}
+
+.clip-slant-badge {
+  clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+}
+
+.clip-slant-button {
+  clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+}
+
+@keyframes ticker-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-ticker {
+  animation: ticker-scroll 28s linear infinite;
+}
+
+.animate-ticker:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-ticker {
+    animation: none;
+  }
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #001230;
+}
+::-webkit-scrollbar-thumb {
+  background: #0067AC;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #EE3224;
+}
